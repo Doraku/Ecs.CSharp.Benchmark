@@ -19,7 +19,8 @@ namespace Ecs.CSharp.Benchmark
         public void Arch()
         {
             World world = _arch.World;
-            world.Reserve(_archetype, EntityCount);
+
+            world.EnsureCapacity<Component1>(EntityCount);
 
             for (int i = 0; i < EntityCount; ++i)
             {
