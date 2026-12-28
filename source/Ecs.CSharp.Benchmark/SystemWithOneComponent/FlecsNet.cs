@@ -34,7 +34,9 @@ namespace Ecs.CSharp.Benchmark
         [Benchmark]
         public void FlecsNet_Each()
         {
-            _flecs.query.Each((ref Component1 c1) =>
+            using Query<Component1> query = _flecs.World.Query<Component1>();
+
+            query.Each((ref Component1 c1) =>
             {
                 c1.Value += 1;
             });
@@ -44,7 +46,9 @@ namespace Ecs.CSharp.Benchmark
         [Benchmark]
         public void FlecsNet_Iter()
         {
-            _flecs.query.Iter((Iter it, Column<Component1> c1) =>
+            using Query<Component1> query = _flecs.World.Query<Component1>();
+
+            query.Iter((Iter it, Field<Component1> c1) =>
             {
                 foreach (int i in it)
                 {

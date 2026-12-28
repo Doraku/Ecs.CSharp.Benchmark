@@ -30,23 +30,17 @@ namespace Ecs.CSharp.Benchmark
 
         private sealed class ArchContext : ArchBaseContext
         {
-            private record struct Padding1();
+            private record struct Padding1;
 
-            private record struct Padding2();
+            private record struct Padding2;
 
-            private record struct Padding3();
+            private record struct Padding3;
 
-            private record struct Padding4();
+            private record struct Padding4;
 
             public ArchContext(int entityCount)
             {
-                JobScheduler = new JobScheduler( new JobScheduler.Config
-                {
-                    ThreadPrefixName = "Arch.Benchmark",
-                    ThreadCount = 0,
-                    MaxExpectedConcurrentJobs = 64,
-                    StrictAllocationMode = false,
-                });
+                JobScheduler = new JobScheduler();
                 World.SharedJobScheduler = JobScheduler;
                 
                 ComponentType[] paddingTypes = [
@@ -60,7 +54,7 @@ namespace Ecs.CSharp.Benchmark
 
                 foreach (ComponentType[] archetype in archetypes)
                 {
-                    World.Reserve(archetype, entityCount / 4);
+                    World.EnsureCapacity(archetype, entityCount / 4);
                 }
 
                 for (int index = 0; index < entityCount; index++)
@@ -71,7 +65,7 @@ namespace Ecs.CSharp.Benchmark
         }
 
         private static readonly ComponentType[] _filter = [typeof(Component1), typeof(Component2)];
-        private static readonly QueryDescription _queryDescription = new() { All = _filter };
+        private static readonly QueryDescription _queryDescription = new(all:_filter);
 
         [Context]
         private readonly ArchContext _arch;
@@ -84,14 +78,14 @@ namespace Ecs.CSharp.Benchmark
             World world = _arch.World;
             world.InlineQuery<ForEach2, Component1, Component2>(in _queryDescription, ref _forEach2);
         }
-        
+
         [BenchmarkCategory(Categories.Arch)]
         [Benchmark]
         public void Arch_MonoThread_SourceGenerated()
         {
             ForEachQuery(_arch.World);
         }
-        
+
         [BenchmarkCategory(Categories.Arch)]
         [Benchmark]
         public void Arch_MultiThread()

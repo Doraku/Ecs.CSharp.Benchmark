@@ -22,7 +22,7 @@ namespace Ecs.CSharp.Benchmark
 
             private record struct Padding4();
             
-            public Query query;
+            public Query<Component1, Component2> query;
 
             public FlecsContext(int entityCount)
             {
@@ -45,7 +45,7 @@ namespace Ecs.CSharp.Benchmark
                             break;
                     }
                 }
-                query = World.QueryBuilder().With<Component1>().With<Component2>().Build();
+                query = World.Query<Component1, Component2>();
             }
         }
 
@@ -63,7 +63,7 @@ namespace Ecs.CSharp.Benchmark
         [Benchmark]
         public void FlecsNet_Iter()
         {
-            _flecs.query.Iter((Iter it, Column<Component1> c1, Column<Component2> c2) =>
+            _flecs.query.Iter((Iter it, Field<Component1> c1, Field<Component2> c2) =>
             {
                 foreach (int i in it)
                 {

@@ -35,17 +35,11 @@ namespace Ecs.CSharp.Benchmark.Contexts
 
         public ArchBaseContext(ComponentType[] archetype, int amount)
         {
-            JobScheduler = new JobScheduler(new JobScheduler.Config
-            {
-                ThreadPrefixName = "Arch.Samples",
-                ThreadCount = 0,
-                MaxExpectedConcurrentJobs = 64,
-                StrictAllocationMode = false,
-            });
+            JobScheduler = new JobScheduler();
             
             World = World.Create();
             World.SharedJobScheduler = JobScheduler;
-            World.Reserve(archetype, amount);
+            World.EnsureCapacity(archetype, amount);
 
             for (int index = 0; index < amount; index++)
             {

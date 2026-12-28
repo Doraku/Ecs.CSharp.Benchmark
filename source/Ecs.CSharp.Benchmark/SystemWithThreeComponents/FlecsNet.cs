@@ -12,7 +12,7 @@ namespace Ecs.CSharp.Benchmark
 
         private sealed class FlecsContext : FlecsNetBaseContext
         {
-            public Query query;
+            public Query<Component1, Component2, Component3> query;
 
             public FlecsContext(int entityCount, int entityPadding)
             {
@@ -47,7 +47,7 @@ namespace Ecs.CSharp.Benchmark
                             Value = 1
                         });
                 }
-                query = World.QueryBuilder().With<Component1>().With<Component2>().With<Component3>().Build();
+                query = World.Query<Component1, Component2, Component3>();
             }
         }
 
@@ -65,7 +65,7 @@ namespace Ecs.CSharp.Benchmark
         [Benchmark]
         public void FlecsNet_Iter()
         {
-            _flecs.query.Iter((Iter it, Column<Component1> c1, Column<Component2> c2, Column<Component3> c3) =>
+            _flecs.query.Iter((Iter it, Field<Component1> c1, Field<Component2> c2, Field<Component3> c3) =>
             {
                 foreach (int i in it)
                 {
